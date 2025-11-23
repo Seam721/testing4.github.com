@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<a href="Homepage.html" class="home">Homepage</a>
+<a href="Downloadpage.html" class="download">Download</a>
+<a href="Helppage.html" class="help">Help</a>
+</nav>
+
+
+<div class="card">
+<h2>Downloads</h2>
+<p id="download-caption" class="caption" title="Double-click me">What are you want</p>
+
+
+<div class="download-list">
+<a class="dl-btn primary" href="#" onclick="fakeDownload('File-A.zip')">Download File-A.zip</a>
+<a class="dl-btn" style="background:#f0f0f0;color:#111" href="#" onclick="fakeDownload('File-B.zip')">Download File-B.zip</a>
+<a class="dl-btn" style="background:#f7f7d9;color:#111" href="#" onclick="fakeDownload('Manual.pdf')">Download Manual.pdf</a>
+</div>
+
+
+<p class="info" id="dl-result" aria-live="polite"></p>
+</div>
+</div>
+
+
+<script>
+function fakeDownload(name){
+const el = document.getElementById('dl-result');
+el.textContent = 'Preparing \u201c' + name + '\u201d... (this is a demo)';
+setTimeout(()=>el.textContent = 'Ready: ' + name + ' (demo link).', 900);
+}
+
+
+// double-click caption behavior: ask user what they want and show a message
+const dcap = document.getElementById('download-caption');
+dcap.addEventListener('dblclick', ()=>{
+const want = prompt('Which file do you want? (type name)');
+const el = document.getElementById('dl-result');
+if(want) el.textContent = 'You asked for: ' + want + '. Use the buttons above or contact support.';
+else el.textContent = 'No input received.';
+});
+</script>
+</body>
+</html>

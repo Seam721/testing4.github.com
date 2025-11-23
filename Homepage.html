@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+</head>
+<body>
+<div class="container">
+<nav class="nav" aria-label="main navigation">
+<a href="Homepage.html" class="home" tabindex="0">Homepage</a>
+<a href="Downloadpage.html" class="download" tabindex="0">Download</a>
+<a href="Helppage.html" class="help" tabindex="0">Help</a>
+</nav>
+
+
+<section class="hero" role="main">
+<h1>Simple Multi-Page Site</h1>
+<p id="home-caption" class="caption" title="Double-click me">Welcome to homepage</p>
+
+
+<div class="balloon-wrap center" aria-hidden="true">
+<div class="balloon" id="b1" style="left:22%">
+<svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="30" ry="38" fill="#ff6b6b"/><path d="M40 78 L40 110" stroke="#b32b2b" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<div class="balloon" id="b2" style="left:46%">
+<svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="28" ry="36" fill="#ffb86b"/><path d="M40 76 L40 110" stroke="#b36f2b" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<div class="balloon" id="b3" style="left:70%">
+<svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><ellipse cx="40" cy="40" rx="26" ry="34" fill="#6bd6ff"/><path d="M40 74 L40 110" stroke="#2b88b3" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+</div>
+
+
+<p class="center">Try double-clicking the caption above to launch balloons.</p>
+</section>
+
+
+<footer>
+Tip: use the tab key to focus links and watch the small-font focus effect.
+</footer>
+</div>
+
+
+<script>
+// balloons appear on double click of caption
+const caption = document.getElementById('home-caption');
+const balloons = [document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3')];
+
+
+caption.addEventListener('dblclick', ()=>{
+// animate in
+balloons.forEach((b,i)=>{
+setTimeout(()=>b.classList.add('show'), i*160);
+});
+// hide after 4s
+setTimeout(()=>balloons.forEach(b=>b.classList.remove('show')), 4200);
+});
+
+
+caption.addEventListener('keydown', (e)=>{ if(e.key==='Enter') caption.dispatchEvent(new Event('dblclick')) });
+</script>
+</body>
+</html>

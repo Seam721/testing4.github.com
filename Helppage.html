@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Help — Simple Site</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f0fff0}
+.wrap{max-width:880px;margin:30px auto;padding:18px}
+.nav{display:flex;gap:12px}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none}
+.nav .home{background:blue;color:green}
+.nav .download{background:red;color:white}
+.nav .help{background:limegreen;color:blue}
+
+
+.card{margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#f8fff8 0,#e6ffe6 100%);box-shadow:0 6px 18px rgba(0,0,0,.04)}
+h2{margin:0}
+
+
+.qa{margin-top:12px}
+.q{font-weight:700}
+.a{margin-left:6px}
+
+
+.faq{margin-top:14px}
+.contact{margin-top:16px}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+<a href="Homepage.html" class="home">Homepage</a>
+<a href="Downloadpage.html" class="download">Download</a>
+<a href="Helppage.html" class="help">Help</a>
+</nav>
+
+
+<div class="card" role="main">
+<h2>Help & FAQ</h2>
+<p class="caption">Need a hand? Below are quick answers.</p>
+
+
+<div class="faq">
+<div class="qa"><div class="q">Q: How do I download a file?</div><div class="a">A: Click any "Download" button on the Download page. In this demo they are placeholders.</div></div>
+<div class="qa"><div class="q">Q: Who do I contact?</div><div class="a">A: Email <code>support@example.com</code> (demo).</div></div>
+</div>
+
+
+<div class="contact">
+<p>If you'd like live help, double-click this message:</p>
+<p id="help-caption" title="Double-click me">Click or double-click here for a tip.</p>
+<p id="help-result" aria-live="polite"></p>
+</div>
+</div>
+</div>
+
+
+<script>
+const helpCap = document.getElementById('help-caption');
+const helpRes = document.getElementById('help-result');
+helpCap.addEventListener('dblclick', ()=>{
+helpRes.textContent = 'Tip: If downloads fail, try a different browser or check your pop-up blocker.';
+});
+</script>
+</body>
+</html>
